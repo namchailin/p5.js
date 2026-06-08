@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>p5.js 작품 갤러리</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 떠다니는 장식 도형 (배경) -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <header class="hero">
+    <p class="eyebrow">p5.js · Creative Coding</p>
+    <h1>나의 p5.js 작품 갤러리</h1>
+    <p class="subtitle">과제 1–4에서 만든 정적 · 동적 작품 모음입니다.<br />
+      각 작품은 아래에서 바로 감상할 수 있어요.</p>
+  </header>
+
+  <main id="projects">
+
+    <!-- 1행 1열 : 과제 1 (정적) -->
+    <article class="card">
+      <div class="card-head">
+        <span class="badge badge-static">정적</span>
+        <span class="card-no">과제 01</span>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">도형으로 그린 추상화</h2>
+        <p class="card-desc">사각형 · 원 · 삼각형 · 선을 겹쳐 구성한 정적 추상화입니다.</p>
+      </div>
+      <div class="preview">
+        <iframe src="sample1/index.html" title="과제 1 - 추상화" loading="lazy"></iframe>
+      </div>
+      <a class="open-link" href="sample1/index.html" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+    </article>
+
+    <!-- 1행 2열 : 과제 4 (동적) -->
+    <article class="card">
+      <div class="card-head">
+        <span class="badge badge-motion">동적</span>
+        <span class="card-no">과제 04</span>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">움직이는 추상화</h2>
+        <p class="card-desc">과제 1의 추상화에 흔들림 · 펄스 · 색상 변화 애니메이션을 더했습니다.</p>
+      </div>
+      <div class="preview">
+        <iframe src="sample4/index.html" title="과제 4 - 추상화 애니메이션" loading="lazy"></iframe>
+      </div>
+      <a class="open-link" href="sample4/index.html" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+    </article>
+
+    <!-- 2행 1열 : 과제 2 (정적) -->
+    <article class="card">
+      <div class="card-head">
+        <span class="badge badge-static">정적</span>
+        <span class="card-no">과제 02</span>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">도형으로 그린 캐릭터</h2>
+        <p class="card-desc">도형만으로 표현한 소녀 캐릭터. 눈 · 코 · 입과 머리카락을 세밀하게 묘사했습니다.</p>
+      </div>
+      <div class="preview">
+        <iframe src="sample2/index.html" title="과제 2 - 캐릭터" loading="lazy"></iframe>
+      </div>
+      <a class="open-link" href="sample2/index.html" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+    </article>
+
+    <!-- 2행 2열 : 과제 3 (동적) -->
+    <article class="card">
+      <div class="card-head">
+        <span class="badge badge-motion">동적</span>
+        <span class="card-no">과제 03</span>
+      </div>
+      <div class="card-body">
+        <h2 class="card-title">상호작용 캐릭터</h2>
+        <p class="card-desc">과제 2의 캐릭터가 살아 움직입니다. 눈을 깜빡이고, 마우스·키보드에 반응해요.</p>
+        <p class="hint">🖱 클릭: 윙크 · <kbd>Space</kbd> 입 · <kbd>B</kbd> 볼터치 · <kbd>H</kbd> 머리색 · <kbd>N</kbd> 목걸이 · <kbd>C</kbd> 배경</p>
+      </div>
+      <div class="preview">
+        <iframe src="sample3/index.html" title="과제 3 - 상호작용 캐릭터" loading="lazy"></iframe>
+      </div>
+      <a class="open-link" href="sample3/index.html" target="_blank" rel="noopener">새 창에서 열기 ↗</a>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with <span class="heart">♥</span> using p5.js — namchailin</p>
+  </footer>
+
+  <script>
+    // 캔버스(600×400)를 카드 너비에 맞춰 정확히 축소해서 어떤 화면에서도 꽉 차게 표시
+    function fitPreviews() {
+      document.querySelectorAll('.preview').forEach(function (box) {
+        var iframe = box.querySelector('iframe');
+        var scale = box.clientWidth / 600;
+        iframe.style.transform = 'scale(' + scale + ')';
+        box.style.height = (400 * scale) + 'px';
+      });
+    }
+    window.addEventListener('load', fitPreviews);
+    window.addEventListener('resize', fitPreviews);
+  </script>
+
+</body>
+</html>
